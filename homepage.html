@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital@0;1&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff4d6d;
+            --soft-pink: #ffccd5;
+            --dark-red: #800f2f;
+            --bg-color: #fff0f3;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body { 
+            background-color: var(--bg-color); 
+            font-family: 'Poppins', sans-serif; 
+            overflow-x: hidden;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24' fill='%23ffccd5' fill-opacity='0.3'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E");
+        }
+
+        /* HEART RAIN */
+        .heart-particle {
+            position: fixed; color: var(--primary-pink);
+            font-size: 20px; pointer-events: none; z-index: 0;
+            animation: floatUp 3s linear forwards;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .hero {
+            height: 45vh; width: 100%;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('lockscreen-bg.jpg') center/cover no-repeat;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: white; text-align: center; position: relative; z-index: 5;
+        }
+        .hero h1 { font-family: 'Dancing Script', cursive; font-size: 3rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+
+        .dashboard {
+            display: flex; flex-direction: column; gap: 15px; align-items: center;
+            margin: -40px auto 20px auto; position: relative; z-index: 10; padding: 0 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95); padding: 20px; border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+            text-align: center; border: 2px solid var(--soft-pink); width: 100%; max-width: 350px;
+            backdrop-filter: blur(5px);
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        .highlight-text { font-weight: 700; color: var(--primary-pink); font-size: 1.2rem; }
+
+        .btn-action {
+            background: var(--primary-pink); color: white; border: none;
+            padding: 10px 25px; border-radius: 50px; font-weight: 600;
+            cursor: pointer; transition: 0.3s; width: 100%; margin-top: 5px;
+        }
+        .btn-secondary {
+            background: white; color: var(--primary-pink); border: 2px solid var(--primary-pink);
+            padding: 10px 25px; border-radius: 50px; font-weight: 600; cursor: pointer; width: 100%;
+        }
+        .locked { opacity: 0.6; pointer-events: none; }
+
+        /* DISTANCE TRACKER UI */
+        .distance-container { width: 100%; margin: 15px 0; }
+        .distance-line { 
+            height: 4px; background: var(--soft-pink); border-radius: 10px; 
+            position: relative; display: flex; justify-content: space-between; align-items: center;
+        }
+        .location-dot { 
+            width: 12px; height: 12px; background: var(--primary-pink); 
+            border-radius: 50%; position: relative;
+        }
+        .location-label { position: absolute; top: 15px; font-size: 0.65rem; color: #888; width: 60px; left: -24px;}
+
+        /* REASON JAR ANIMATION */
+        .jar-icon { font-size: 3rem; cursor: pointer; transition: 0.3s; }
+        .jar-icon:active { transform: scale(0.9); }
+
+        .audio-player { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; width: 100%; }
+        audio { height: 35px; width: 100%; }
+
+        #noteDisplay, #reasonDisplay {
+            font-family: 'Playfair Display', serif; font-style: italic;
+            color: var(--dark-red); margin-top: 15px; min-height: 40px; width: 100%;
+        }
+
+        /* STYLISH MEETS SECTION */
+        .memories-container { padding: 40px 15px; max-width: 1000px; margin: 0 auto; text-align: center; position: relative; z-index: 10; }
+        
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 12px; 
+            padding: 10px;
+        }
+
+        .meet-btn {
+            background: white; border: 2px solid var(--soft-pink); aspect-ratio: 1 / 1;
+            border-radius: 20px; color: var(--dark-red); font-weight: 600;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 0.75rem; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 10px rgba(255, 77, 109, 0.1); position: relative; overflow: hidden;
+        }
+        .meet-btn::before { content: '❤️'; font-size: 0.8rem; margin-bottom: 4px; opacity: 0.8; }
+        .meet-btn:active, .meet-btn:hover { transform: scale(1.05); background: var(--soft-pink); border-color: var(--primary-pink); }
+
+        /* MODAL DESIGN */
+        .modal {
+            position: fixed; inset: 0; background-color: var(--bg-color);
+            z-index: 2000; display: none; flex-direction: column; 
+            overflow-y: auto; padding: 0; animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 24 24' fill='%23ffccd5' fill-opacity='0.2'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E");
+        }
+        .modal-header {
+            position: sticky; top: 0; background: rgba(255, 240, 243, 0.8);
+            backdrop-filter: blur(10px); padding: 15px 20px; z-index: 10;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid var(--soft-pink);
+        }
+        .gallery-stack { display: flex; flex-direction: column; gap: 30px; align-items: center; padding: 20px 20px 60px 20px; }
+        .polaroid {
+            background: white; padding: 12px 12px 35px 12px;
+            box-shadow: 0 10px 25px rgba(128, 15, 47, 0.15);
+            border-radius: 4px; transform: rotate(-1deg);
+            width: 100%; max-width: 320px;
+        }
+        .polaroid:nth-child(even) { transform: rotate(1.5deg); }
+        .square-img-container { width: 100%; aspect-ratio: 1/1; overflow: hidden; background: #eee; }
+        .square-img-container img { width: 100%; height: 100%; object-fit: cover; }
+        .caption-box { max-width: 320px; background: white; padding: 20px; border-radius: 20px; border: 2px dashed var(--soft-pink); text-align: center; }
+        
+        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+        .close-btn { font-size: 2.2rem; background: none; border: none; color: var(--primary-pink); cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1>For My Future Wife ❤️</h1>
+    </section>
+
+    <div class="dashboard">
+        <div class="card">
+            <div style="margin-bottom: 15px; border-bottom: 1px solid var(--soft-pink); padding-bottom: 10px; width: 100%;">
+                <h3 style="font-size: 0.9rem; color: #888;">💬 We started talking...</h3>
+                <div id="talkingCounter" class="highlight-text" style="font-size: 1.1rem;">Calculating...</div>
+            </div>
+            <div style="width: 100%;">
+                <h3 style="font-size: 0.9rem; color: var(--dark-red);">❤️ Officially Together</h3>
+                <div id="togetherCounter" class="highlight-text" style="font-size: 1.4rem; color: var(--primary-pink);">Calculating...</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 style="font-size: 1rem;">📍 Miles Apart, Close at Heart</h3>
+            <div class="distance-container">
+                <div class="distance-line">
+                    <div class="location-dot"><span class="location-label">My City</span></div>
+                    <span style="font-size: 0.8rem; color: var(--primary-pink); font-weight: bold; background: white; padding: 0 5px; z-index: 1;">31 km</span>
+                    <div class="location-dot"><span class="location-label">Your City</span></div>
+                </div>
+            </div>
+            <p style="font-size: 0.75rem; color: #888; margin-bottom: 10px;">Distance is just a test of how far love can travel.</p>
+            <button class="btn-secondary" onclick="sendHug()">Send a Hug 🤗</button>
+        </div>
+
+        <div class="card">
+            <h3>🍯 Why I Love You Jar</h3>
+            <div class="jar-icon" onclick="popReason()">🏺</div>
+            <div id="reasonDisplay">Tap the jar to see a reason...</div>
+        </div>
+
+        <div class="card">
+            <h3 style="font-size: 1rem;">🎵 Music of Our Story</h3>
+            <div class="audio-player"><audio controls><source src="our-song.mp3" type="audio/mpeg"></audio></div>
+        </div>
+
+        <div class="card">
+            <h3>💌 Future Letter</h3>
+            <div id="countdown" class="highlight-text">Loading timer...</div>
+            <button id="openLetterBtn" class="btn-action locked" onclick="openLetter()">Locked</button>
+        </div>
+
+        <div class="card">
+            <h3>✨ Daily Love Note</h3>
+            <div id="noteDisplay">Click below for a surprise...</div>
+            <button class="btn-secondary" onclick="generateNote()" style="margin-top:10px;">New Note</button>
+        </div>
+    </div>
+
+    <section class="memories-container">
+        <h2 style="color: var(--dark-red); margin-bottom: 25px; font-size: 1.4rem; font-family: 'Dancing Script';">All Our Meets ❤️</h2>
+        <div class="grid" id="buttonGrid"></div>
+    </section>
+
+    <div id="letterPage" class="modal">
+        <div class="modal-header"><span></span><button class="close-btn" onclick="closeLetter()">×</button></div>
+        <div style="padding: 30px; font-family: 'Playfair Display', serif; line-height: 1.8;">
+            <h2>My Love,</h2><br>
+            <p>Happy Valentine’s, love. Sorry wala ako sa tabi mo ngayong Valentine’s because busy ako sa OJT—naghahanap pa kasi kami ng mapapasukan, pero plano talaga kitang puntahan pagpunta namin ng Alabang. Pero siyempre, surprise ulit! Hehehe. Akala mo siguro may ipapadeliver ako sa’yo, ’no? Ako talaga yung parcel. Hehehe.
+
+Pero ayun love, sorry po wala ako riyan ngayong Valentine’s pero don’t worry, mahal, babawi po ako sa’yo. I love you so much, love! Thank you kasi hindi mo ako sinukuan at binigyan mo ako ng chance para maging better boyfriend pa sa’yo. Pinapangako ko sa’yo na sasabihin ko na lahat, kaya sorry po ulit na nasaktan kita, mahal ko.
+
+I’m happy kasi unti-unti na nating nalalampasan yung problema na ’to at nagiging masayahin ka na po ulit. Happy Valentine’s ulit, love! Mahal na mahal po kita sobra. Ikaw at ikaw lang po palagi; wala kang kakumpitensya sa akin kasi nag-iisa ka lang. Tandaan mo ’yan, mahal. Ikaw lang.❤️</p>
+        </div>
+    </div>
+
+    <div id="hihiPage" class="modal">
+        <div class="modal-header">
+            <h2 id="modalTitle" style="font-family: 'Dancing Script'; color: var(--dark-red); font-size: 1.8rem;"></h2>
+            <button class="close-btn" onclick="closeModal()">×</button>
+        </div>
+        <div class="gallery-stack">
+            <div class="caption-box"><p id="modalCaption" style="font-family: 'Playfair Display'; font-style: italic; color: var(--dark-red);"></p></div>
+            <div class="polaroid"><div class="square-img-container"><img id="img1" src=""></div></div>
+            <div class="polaroid"><div class="square-img-container"><img id="img2" src=""></div></div>
+            <div class="polaroid"><div class="square-img-container"><img id="img3" src=""></div></div>
+        </div>
+    </div>
+
+    <script>
+    const targetDate = new Date("Feb 14, 2026 16:00:00").getTime();
+    const talkDate = new Date("February 16, 2024 00:49:00").getTime();
+    const officialDate = new Date("October 25, 2025 14:34:00").getTime();
+    
+    const loveNotes = [
+    "You are my favorite person in the whole world. ❤️",
+    "Just a reminder: You are breathtakingly beautiful.",
+    "I can't wait to grow old with you.",
+    "Thank you for choosing me every single day.",
+    "You're the best thing that ever happened to me.",
+    "My heart is wherever you are.",
+    "I love you more than words can express.",
+    "You are my sunshine on a rainy day.",
+    "Every day with you is a new adventure.",
+    "You make my world a better place just by being in it.",
+    "I’m so proud of the woman you are.",
+    "Falling for you was the best decision of my life.",
+    "You are my soulmate and my best friend.",
+    "I love the way you smile.",
+    "You are the dream I never want to wake up from.",
+    "I’ll always be your number one fan.",
+    "You’re my home.",
+    "I love you more today than yesterday.",
+    "Your happiness is my priority.",
+    "I can't wait for our forever to start.",
+    "Thinking of you makes my heart skip a beat.",
+    "You are my greatest blessing.",
+    "I love every little thing about you.",
+    "You are the piece that was missing from my life.",
+    "Life is beautiful because of you.",
+    "I promise to always hold your hand.",
+    "You are more than enough for me.",
+    "I love our late-night talks.",
+    "You are my peace in this chaotic world.",
+    "I’m counting down the seconds until I see you again.",
+    "You have my whole heart for my whole life.",
+    "I love the person I am when I'm with you.",
+    "You’re the first thing I think of when I wake up.",
+    "My love for you grows stronger every second.",
+    "I can’t wait to call you my wife.",
+    "You are my favorite thought.",
+    "Everything is better when we're together.",
+    "I love you for everything you are.",
+    "You are my North Star.",
+    "I’d choose you in every lifetime.",
+    "Thank you for being my rock.",
+    "Your love is all I need.",
+    "You’re the girl of my dreams.",
+    "I love how we can talk about anything.",
+    "You make me feel so loved.",
+    "I am yours, always and forever.",
+    "You’re my favorite distraction.",
+    "I love the way you look at me.",
+    "You are my world.",
+    "I can’t wait to build a life with you.",
+    "Your kindness is so beautiful.",
+    "I love how you care for me.",
+    "You are my one and only.",
+    "I’m so lucky to have you.",
+    "You’re my favorite adventure.",
+    "I love the life we’re building.",
+    "You are my heart's desire.",
+    "I love your beautiful soul.",
+    "You make every moment special.",
+    "I’ll love you until the end of time.",
+    "You are my reason to smile.",
+    "I’m so happy you’re mine.",
+    "You’re the most beautiful person I know.",
+    "I love our shared dreams.",
+    "You are my everything.",
+    "I can’t wait for all our future 'firsts'.",
+    "You are my sweet escape.",
+    "I love your gentle heart.",
+    "You make my life complete.",
+    "I’m forever yours.",
+    "You are the love of my life.",
+    "I love the way you laugh.",
+    "You’re my favorite person to talk to.",
+    "I love our little inside jokes.",
+    "You are my dream come true.",
+    "I’ll always choose you.",
+    "You’re my heart’s favorite place.",
+    "I love your strength.",
+    "You are a gift to my life.",
+    "I can’t imagine life without you.",
+    "You’re my perfect match.",
+    "I love you to the moon and back.",
+    "You are my light.",
+    "I’m so grateful for your love.",
+    "You’re my happy ending.",
+    "I love our story.",
+    "You are so precious to me.",
+    "I’ll protect your heart forever.",
+    "You make me so incredibly happy.",
+    "I love the way you love.",
+    "You are my greatest treasure.",
+    "I can’t wait to marry you.",
+    "You’re my better half.",
+    "I love your beautiful mind.",
+    "You are my favorite song.",
+    "I’ll always be here for you.",
+    "You are my forever and always.",
+    "I love you more than anything.",
+    "You are simply amazing.",
+    "My heart belongs to you alone."
+];
+
+    const reasonsJar = [
+    "Yung pasensya mo sa akin kahit ang moody ko minsan.",
+    "Yung tawa mo, yun ang paborito kong kanta sa mundo.",
+    "Kung paano ka niniwala sa akin kahit ako mismo.",
+    "Ikaw yung safe place ko.",
+    "Yung kislap ng mata mo tuwing excited ka sa isang bagay.",
+    "Paano mo natatandaan yung mga maliit na details na nabanggit ko lang noon kahit makakalimutin ka.",
+    "Yung tingin mo sa akin kapag akala mo hindi ako nakatingin.",
+    "Yung kakayahan mong pasayahin ako kahit wala kang sinasabi.",
+    "Paano ka naging biggest critic ko pero pinaka-loud na cheerleader ko rin.",
+    "Yung amoy mo na naiiwan sa damit ko pagkatapos natin magkita.",
+    "Paano mo ako china-challenge na maging mas mabuting tao araw-araw.",
+    "Kabisado mo kung paano ko gusto yung paborito kong drink.",
+    "Yung pakiramdam kapag isinasandal mo yung ulo mo sa balikat ko.",
+    "Yung talino mo at kung paano gumana yung isip mo.",
+    "Paano mo pinaparamdam sa akin na kaya kong harapin ang kahit ano.",
+    "Yung paghawak mo sa kamay ko na parang ayaw mo na bumitaw.",
+    "Yung pasensya mo kapag nagiging makulit o matigas ang ulo ko.",
+    "Kahit nakita mo na yung messy side ko, pinili mo pa ring manatili.",
+    "Yung paraan ng pagbigkas mo ng pangalan ko—mas masarap pakinggan pag galing sa'yo.",
+    "Yung tatag mo kahit anong problema ang dumating.",
+    "Paano mo pinaparamdam na ang 'home' ay isang tao, hindi lang lugar.",
+    "Yung ganda mo sa umaga, kahit bagong gising at walang makeup.",
+    "Yung sense of humor mo na swak na swak sa akin.",
+    "Paano mo binibigyan ng oras ang 'tayo' kahit gaano ka pa ka-busy.",
+    "Kung paano mo ako pinapatawad kahit minsan hindi ko deserve.",
+    "Yung passion mo sa mga bagay na mahal mo.",
+    "Alam mo agad kung kailan ko kailangan ng yakap bago pa ako humingi.",
+    "Yung itsura mo kapag suot mo yung mga bigay ko na damit.",
+    "Yung sipag at pangarap mo para sa ating dalawa.",
+    "Paano mo ginagawang special bawat birthday ko.",
+    "Kung paano mo binuo at kinumpleto yung puso ko.",
+    "Yung pakikinig mo sa mga kwento ko tungkol sa naging araw ko.",
+    "Yung pagiging honest mo, kahit minsan mahirap sabihin yung totoo.",
+    "Kung paano mo pinaparamdam na malapit ka lang kahit malayo tayo.",
+    "Yung suporta mo sa mga hobbies ko kahit minsan hindi mo naiintindihan.",
+    "Yung tapang mo na sumubok ng mga bagong bagay kasama ako.",
+    "Ikaw yung best friend ko at love of my life sa iisang tao.",
+    "Yung paraan ng pakikinig mo—yung ramdam kong nakikinig ka talaga.",
+    "Yung haplos mo na agad nagpapakalma sa akin.",
+    "Napapansin mo agad kapag may problema ako kahit hindi ko pa sinasabi.",
+    "Kung paano mo pinoprotektahan at pinapahalagahan yung relasyon natin.",
+    "Yung ganda ng loob mo na lumalabas sa lahat ng ginagawa mo.",
+    "Pinaparamdam mo na ako na yung pinaka-swerte na lalaki sa mundo.",
+    "Pinapatawa mo ako hanggang sa sumakit na yung tyan ko.",
+    "Yung amoy mo—parang sunshine at sobrang nakaka-comfort.",
+    "Yung loyalty mo na hinding-hindi ko kailangang pagdudahan.",
+    "Kahit simpleng grocery lang, ginagawa mong date at masaya.",
+    "Yung talino at mga advice na binibigay mo sa akin.",
+    "Mahal mo ako kung sino talaga ako, pati yung mga flaws ko.",
+    "Kung paano mo binago yung buhay ko for the better.",
+    "Yung kakayahan mong magmahal nang sobrang tapat.",
+    "Pinaparamdam mo na safe ako na ipakita yung totoong nararamdaman ko.",
+    "Yung tingin mo sa akin kahit sa gitna ng maraming tao.",
+    "Yung pagiging independent at matatag mo sa sarili mo.",
+    "Paano mo ako ginagawang excited para sa future nating dalawa.",
+    "Yung pag-celebrate mo sa mga success ko na parang sa'yo rin.",
+    "Yung boses mo—ito lang ang nakakapag-pakalma sa akin talaga.",
+    "Kung paano mo ako mino-motivate na magsikap pa lalo.",
+    "Yung tatag mo na bumangon ulit kahit anong hirap ng dinanas.",
+    "Pinaparamdam mo na sa wakas, nahanap ko na yung lugar ko.",
+    "Yung creativity mo at kung paano ka mag-express ng sarili.",
+    "Yung itsura mo kapag seryosong-seryoso ka sa ginagawa mo.",
+    "Yung ngiti mo—yun ang pinakamagandang tanawin para sa akin.",
+    "Pinaparamdam mo na ako lang yung tanging tao sa mundo para sa'yo.",
+    "Yung mga pangarap mo para sa magiging bahay at buhay natin.",
+    "Yung pagiging gentle mo kapag feeling down ako.",
+    "Paano mo natatandaan ang mga anniversaries at special dates natin.",
+    "Paano mo ako ginagawang gustong maging 'best version' ng sarili ko.",
+    "Yung halik mo na ramdam kong galing talaga sa puso.",
+    "Pinaparamdam mo na gwapo ako at mahal na mahal mo ako.",
+    "Paano mo iniingatan yung mga sikreto nating dalawa.",
+    "Yung respeto mo sa mga boundaries ko.",
+    "Kahit pangit ang araw ko, nagagawa mong bearable ito.",
+    "Yung pagtitiwala mo sa akin ng buong puso mo.",
+    "Yung pagdadala mo sa sarili mo—sobrang elegant at ganda.",
+    "Ikaw na yung naging paboritong part ng bawat araw ko.",
+    "Paano mo ginagawang 'date' yung mga long-distance calls natin.",
+    "Yung pagiging mapagbigay mo sa ibang tao.",
+    "Yung itsura mo kapag tumatawa ka sa mga corny jokes ko.",
+    "Yung init ng pagmamahal mo at ng mga yakap mo.",
+    "Ikaw yung unang taong gusto kong kwentuhan ng kahit ano.",
+    "Yung hindi matitinag na tiwala mo sa relasyon natin.",
+    "Pinaparamdam mo na buong-buo na ako.",
+    "Alam kong magiging napakabuting asawa at ina ka balang araw.",
+    "Yung pagmamahal mo na walang anumang kapalit o kondisyon.",
+    "Dahil ikaw ay IKAW, at wala nang iba pang katulad mo."
+];
+
+    const meetCaptions = { 1: "1st meet super kaba ko nung nakita kita sa escalator ure so pretty kaya mag ccr bali ako para mag ayos ng sarili pero nakita mo rin pala ako, super memorable ng 1st meet because naging happy us both", 2: "hehe super saya rin nito kasi nakiss kita madami, 1st time ko mag videoke sa mall ", 3: "1st time ko makapunta ng cvsu nito super kabado pa ako kasi mameet ko na mga friends mo", 4: "1st time ko naman to sa esperana kasi tumambay us kina sha, panahong kina sha palang us nakakapag sama sa espe kasi di pa us legal but wala us pic kasi nahihiya ka pa pag nag ppic us", 5: "pinilit kita nito makipag meet hehe kasi nasa sm molino na ako hehhehe pero naenjoy natin to kahit onting oras lang, 1st time mag kfc", 6: "ito naman yung galing ako kina tito teody hehe pinilit din kita makipag meet nito fhafyashusafh, 1st time ko mameet si xin", 7: "1st time mameet si ash and khim, inalagaan kita nito kasi masakit ulo mo, wala me malagay since vid lang meron us niyan ", 8: "MY BIRTHDAYYY HEHE IM SO HAPPY BECAUSE NAKASAMA KITA, DI KO MAKAKALIMUTAN YUNG PAG VIDEO CALL MO SAKIN 12AM KAHIT BUSY AKO SA RESEARCH NAN NI WAIT MO PARIN ME", 9: "wala uli us pic nito kasi tumambay us kina sha and nanood ng movie hehe 1st time natin to manood ng movie together, humiga ka pa sa lap ko hihihihi", 10: "birthday to ni saneng tapos nung andyan na ako kinabahan ako kasi sabi mo pupunta si ate and jai, sobrang kaba ko kasi first impression ko sa kanya sa online e like masungit ganon kasi syempre ate rin siya but hindiii sobrang bait niya sakin and kinausap me nang kinausap", 11: "ITO MEMORABLE KASI ININVITE ME NI ATE SA INYO KASI BIRTHDAY NIYA, NILEGAL MO NA ME HERE GRABE YUNG KABA KO LIKE AAAAAA KASI TAKOT ME KAY TITA NITO TAS SABI MO SI TITO MABAIT KAYA ONTI LANG KABA KO KAY TITO. NAG INOM US NITO TAPOS TABI US SA KAMA NATULOG PERO SOBRANG LUMALAYO ME SAYO KASI BAWAL PA, DI ME NATULOG PARA DI KITA MAYAKAP NANG DI AKO AWARE", 12: "sinurprise natin si khim nito hehe 1st time ko makasama sa inyo nito ng pag surprise surprise", 13: "bebetime us pero di pa me nag oovernight nito sa inyo kaya umuwi me 8", 14: "hehe sinundo kita nito sa cvsu then nag southmall us w xin and sha", 15: "ito naman yung naaawa me sayo kasi masakit puson mo tapos wala ka pang hot compress kaya sinurprise visit kita hehe dimo alam gulat ka no, rinig ko pa sa bintana na nasigaw ka tapos inaasar ka nila", 16: "ito na yung pangarap natin na mag swimming us, first time natin mag cuddle nito hehe im super happy kasi feel ko belong ako sa circle niyo", 17: "birthday ni tita hehe pero parehas kayo may flowers sakin kasi national girlfriend din niyan kaya kahit di pa kita girlfriend niyan ay binigyan kita kasi for me girlfriend na kita", 18: "nag luto us nito ng buldak pero palpak kasi super naanghangan ako HAHAHAHAHAAHHAH tapos binuo natin si luffy.", 19: "ang haba ng oras natin na magkasama nito hehe tapos first time pa natin mag motor nito bumili us mga food ahihihihi.", 20: "dami natin nakain nito love e hehehehehe tapos first time ko mahawakan si eon pero wala us pic.", 21: "isa ito sa pinaka masakit na pagsubok natin because lumayas ka po sa inyo then pumunta me sa pag alala tapos ni break mo po ako : ((( pero umuwi ka and naayos natin. unexpected kasi simbahan una ko naisip puntahan since ik na mag ppray ka pero di kita nakita pero andun kaaaaa.", 22: "ito yung ang ganda ng suot mo na dress e hehe papasikat ka siguro sakin, nag push up me nito na sakay ka e hehe syempre papasikat.", 23: "nag play us nito pasahan ng ball ni eon HAHAHAHAHAHA yung ninang at bf pa nag enjoy sa bola e, pinagbabato mo ako nang malakas nito pag napipikon ka na sakin HAHAHAHAH.", 24: "nag double date us ni ate and jai kasi birthday ni jai nito kaya nag southmall us tapos nag overnight me sa inyo nanonood us movie then natulog tapos pag gising ko nakayakap ka na sakinnnn mwhehewhehwehe.", 25: "ITS UR BIRTHDAYYYY HEHE SUPER PINAG HANDAAN KO YAN PARA MADAMI ME MABIGAY SAYO NA GIFTS AND SUPER WORTH IT KASI SUPER SAYA MO SA MGA BINIGAY KO HEHEHE LALO SA FLOWERS.", 26: "ITO NA YUN, SINAGOT MO AKO SA ARAW NA TO AND BIRTHDAY NI TITO AND BINYAG NI EON. SOBRANG SAYA KO NITO KASI TAYOO NAA LIKE GIRLFRIEND ND BOYFRIENDDDD HEHEHEH.", 27: "puro us play nito like tiktok trend hehe daya mo sa poison game nyenyenye, nanalo us nito ng bigas sa burger e.", 28: "3days and 2nights me nito sa inyo kasi bumabagyo hehe sobrang saya kasi ang tagal kita nakasama pero syempre bitin parin.", 29: "sinurprise natin si xin nito hehe kaso bagsak ka kasi lagi talo sa game HAHAHAHAH sad me nito kasi kailangan ko umuwi.", 30: "may sakit ka nito kaya inalagaan po kita hehe.", 31: "1ST MONTHSARY NATIN TO HEHE PUMUNTA ME KAHIT GALING PA AKO CVSU HIHI BUT IM HAPPY KASI NAKASAMA KITA KAHIT KAILANGAN KO UMUWI, GINIFT MO ME POKEMON CARDS NITOOOO AAAAA.", 32: "sinurprise natin si sha nito super happy kasi nakasama me but natakot me nung kailangan natin umuwi kasi si tita nag wawala aaaa.", 33: "COFFEE DATE HEHE DOUBLE DATE RIN, SOBRANG SAYA NITO KASI HALOS PURO SA BAHAY LANG US NAG DDATE KAYA INAYA KITA SA COFFEE SHOP NA NAKITA KO SA TIKTOK, AND GANDA RON HEHE BALIK US SOON, DAMI NATIN PIC NITO TAPOS FIRST TIME KO PA PUMUNTA SA SOMO.", 34: "FIRST XMAS NA KASAMA MO ME HEHE ITS ALSO OUR 2ND MONTHSARY KAYA SUPER HAPPY ME NA MAGKASAMA PO US KASO DI NATIN NASAYAW YUNG MISTLETOE HUHUHU.", 35: "sinurprise natin nito si ash sa kanila hehehe so happy kasi nag bingo us tapos palagi tayo panalo kasi same us ng card.", 36: "nag kfc us nito nina ate e hehe nanood us demon slayer infinity castle part 1 hehe 3 days 2 nights me nito sa inyo kaya ang haba ng bebetime natin.", 37: "SURPRISEEE HEHEHE I HAVE FLOWERS KASI 3RD MONTHSARY NATIN DI KO PARIN MAKAKALIMUTAN YUNG REACTION MO PAG GISING HAHAHAHA PARA KANG NAKAKITA NG MULTO SA REACTION MO LOVE SABAY TAKBO SA CR HAHAHAHAAHAHAH AKALA MO KAGIGISING KO LANG? NOOO NASA BYAHE AKO PAPUNTA SAYO. NAG DATE US SA FESTI HEHE SUPER HAPPY NG DATE NATIN NA TO.", 38: "3 days and 2 nights uli hehe daming bebetime natin tapos pumunta pa us sa cvsu para maenroll kayo tapos aaaaaaaa magkaklase na kayo kaya im so happy for you." };
+    function updateAllTimers() {
+        const now = new Date().getTime();
+        function getDiff(start, end) {
+            const diff = end - start;
+            return {
+                d: Math.floor(diff / (1000 * 60 * 60 * 24)),
+                h: Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+                m: Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)),
+                s: Math.floor((diff % (1000 * 60)) / 1000)
+            };
+        }
+        const t = getDiff(talkDate, now);
+        document.getElementById('talkingCounter').innerText = `${t.d}d ${t.h}h ${t.m}m ${t.s}s`;
+        const o = getDiff(officialDate, now);
+        document.getElementById('togetherCounter').innerText = `${o.d} Days, ${o.h}h ${o.m}m ${o.s}s`;
+        const gap = targetDate - now;
+        if (gap <= 0) {
+            document.getElementById('countdown').innerText = "It's time! ❤️";
+            document.getElementById('openLetterBtn').classList.remove('locked');
+            document.getElementById('openLetterBtn').innerText = "Open Letter";
+        } else {
+            const f = getDiff(now, targetDate);
+            document.getElementById('countdown').innerText = `${f.d}d ${f.h}h ${f.m}m ${f.s}s`;
+        }
+    }
+    
+    setInterval(updateAllTimers, 1000); 
+    updateAllTimers();
+
+    function createSingleHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'heart-particle';
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+    }
+    setInterval(createSingleHeart, 400);
+
+    function sendHug() {
+        for(let i=0; i<15; i++) {
+            setTimeout(createSingleHeart, i * 100);
+        }
+        alert("Virtual hug sent to your future husband! 🤗❤️");
+    }
+
+    function popReason() {
+        const display = document.getElementById('reasonDisplay');
+        display.innerText = reasonsJar[Math.floor(Math.random() * reasonsJar.length)];
+        createSingleHeart();
+    }
+
+    function getOrdinal(i) {
+        let j = i % 10, k = i % 100;
+        if (j == 1 && k != 11) return i + "st";
+        if (j == 2 && k != 12) return i + "nd";
+        if (j == 3 && k != 13) return i + "rd";
+        return i + "th";
+    }
+
+    const grid = document.getElementById('buttonGrid');
+    for (let i = 1; i <= 38; i++) {
+        const btn = document.createElement('div');
+        btn.className = 'meet-btn';
+        btn.innerHTML = `<span>${getOrdinal(i)}</span><span style="font-size: 0.6rem; opacity: 0.7;">Meet</span>`;
+        btn.onclick = () => {
+            document.getElementById('modalTitle').innerText = getOrdinal(i) + " Meet";
+            document.getElementById('modalCaption').innerText = meetCaptions[i] || "Another beautiful day with you. ❤️";
+            document.getElementById('img1').src = `meet${i}_1.jpg`;
+            document.getElementById('img2').src = `meet${i}_2.jpg`;
+            document.getElementById('img3').src = `meet${i}_3.jpg`;
+            document.getElementById('hihiPage').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            document.getElementById('hihiPage').scrollTop = 0;
+        };
+        grid.appendChild(btn);
+    }
+
+    function generateNote() {
+        const display = document.getElementById('noteDisplay');
+        display.innerText = loveNotes[Math.floor(Math.random() * loveNotes.length)];
+    }
+
+    function openLetter() { document.getElementById('letterPage').style.display = 'flex'; }
+    function closeLetter() { document.getElementById('letterPage').style.display = 'none'; }
+    function closeModal() { document.getElementById('hihiPage').style.display = 'none'; document.body.style.overflow = 'auto'; }
+</script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Locked ❤️</title>
+    <style>
+        :root {
+            --ios-bg: rgba(255, 255, 255, 0.2);
+            --ios-active: rgba(255, 255, 255, 0.5);
+            --ios-text: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent; 
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            background: url('lockscreen-bg.jpg') center/cover no-repeat;
+            overflow: hidden;
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- LAYER 1: CLOCK --- */
+        .main-lock-screen {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: calc(60px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom));
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+        }
+
+        .time-container { text-align: center; text-shadow: 0 2px 15px rgba(0,0,0,0.3); }
+        .date-text { font-size: 1.4rem; font-weight: 500; letter-spacing: -0.5px; }
+        .clock-text { font-size: 6rem; font-weight: 700; letter-spacing: -2px; line-height: 1.1; margin-top: -5px; }
+
+        .swipe-bar {
+            width: 135px; height: 5px;
+            background: white;
+            border-radius: 10px;
+            opacity: 0.8;
+            margin-top: 15px;
+        }
+
+        /* --- LAYER 2: PASSCODE OVERLAY --- */
+        .passcode-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.2);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center; /* Centers the Numpad vertically */
+            transform: translateY(100%);
+            transition: transform 0.45s cubic-bezier(0.1, 0.7, 0.1, 1);
+            z-index: 100;
+        }
+
+        .passcode-overlay.active { transform: translateY(0); }
+
+        .status-text { font-size: 1.1rem; font-weight: 400; margin-bottom: 25px; }
+
+        .dots-container { display: flex; gap: 18px; margin-bottom: 50px; }
+        .dot { width: 13px; height: 13px; border: 1.5px solid white; border-radius: 50%; transition: background 0.2s; }
+        .dot.active { background: white; }
+
+        /* NUMPAD - Classic iOS Circles */
+        .numpad {
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px 25px;
+            justify-items: center;
+        }
+
+        .num-btn {
+            width: 78px; height: 78px;
+            border: none;
+            border-radius: 50%;
+            background: var(--ios-bg);
+            color: white;
+            font-size: 2.2rem;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .num-btn:active {
+            background: var(--ios-active);
+        }
+
+        .delete-btn {
+            grid-column: 3;
+            background: none; border: none;
+            color: white; font-size: 1rem;
+            font-weight: 500;
+            margin-top: 15px;
+        }
+
+        .cancel-btn {
+            margin-top: 60px;
+            background: none; border: none;
+            color: white; font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Shake Animation */
+        @keyframes shake { 0%, 100% {transform: translateX(0);} 20%, 60% {transform: translateX(-12px);} 40%, 80% {transform: translateX(12px);} }
+        .shake { animation: shake 0.4s ease-in-out; }
+
+    </style>
+</head>
+<body onclick="showPasscode()">
+
+    <div class="main-lock-screen" id="lockScreen">
+        <div class="time-container">
+            <div class="date-text" id="date">Tuesday, February 10</div>
+            <div class="clock-text" id="clock">09:41</div>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center;">
+            <p style="font-size: 1rem; opacity: 0.9; font-weight: 500;">Tap to unlock</p>
+            <div class="swipe-bar"></div>
+        </div>
+    </div>
+
+    <div class="passcode-overlay" id="passcodeOverlay">
+        <p class="status-text" id="status">Enter Passcode</p>
+        
+        <div class="dots-container" id="dotsContainer">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+
+        <div class="numpad">
+            <button class="num-btn" onclick="addNum('1'); event.stopPropagation();">1</button>
+            <button class="num-btn" onclick="addNum('2'); event.stopPropagation();">2</button>
+            <button class="num-btn" onclick="addNum('3'); event.stopPropagation();">3</button>
+            <button class="num-btn" onclick="addNum('4'); event.stopPropagation();">4</button>
+            <button class="num-btn" onclick="addNum('5'); event.stopPropagation();">5</button>
+            <button class="num-btn" onclick="addNum('6'); event.stopPropagation();">6</button>
+            <button class="num-btn" onclick="addNum('7'); event.stopPropagation();">7</button>
+            <button class="num-btn" onclick="addNum('8'); event.stopPropagation();">8</button>
+            <button class="num-btn" onclick="addNum('9'); event.stopPropagation();">9</button>
+            <div style="width: 78px;"></div>
+            <button class="num-btn" onclick="addNum('0'); event.stopPropagation();">0</button>
+            <button class="delete-btn" onclick="deleteNum(); event.stopPropagation();">Delete</button>
+        </div>
+        
+        <button class="cancel-btn" onclick="hidePasscode(); event.stopPropagation();">Cancel</button>
+    </div>
+
+    <script>
+        // Clock Logic
+        function updateClock() {
+            const now = new Date();
+            const h = now.getHours().toString().padStart(2, '0');
+            const m = now.getMinutes().toString().padStart(2, '0');
+            document.getElementById('clock').textContent = `${h}:${m}`;
+            
+            const options = { weekday: 'long', month: 'long', day: 'numeric' };
+            document.getElementById('date').textContent = now.toLocaleDateString('en-US', options);
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Screen Transitions
+        function showPasscode() {
+            document.getElementById('passcodeOverlay').classList.add('active');
+            document.getElementById('lockScreen').style.filter = "blur(20px)";
+            document.getElementById('lockScreen').style.transform = "scale(0.85)";
+        }
+
+        function hidePasscode() {
+            document.getElementById('passcodeOverlay').classList.remove('active');
+            document.getElementById('lockScreen').style.filter = "none";
+            document.getElementById('lockScreen').style.transform = "scale(1)";
+            currentInput = "";
+            updateDots();
+        }
+
+        // Passcode Logic
+        const correctPin = "252510";
+        let currentInput = "";
+        const dots = document.querySelectorAll('.dot');
+        const statusText = document.getElementById('status');
+
+        function addNum(num) {
+            if (currentInput.length < 6) {
+                currentInput += num;
+                updateDots();
+                if (currentInput.length === 6) {
+                    setTimeout(checkPin, 250);
+                }
+            }
+        }
+
+        function deleteNum() {
+            currentInput = currentInput.slice(0, -1);
+            updateDots();
+        }
+
+        function updateDots() {
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index < currentInput.length);
+            });
+        }
+
+        function checkPin() {
+            if (currentInput === correctPin) {
+                statusText.innerText = "Unlocked ❤️";
+                window.location.href = "homepage.html";
+            } else {
+                const container = document.getElementById('dotsContainer');
+                container.classList.add('shake');
+                statusText.innerText = "Wrong passcode";
+                currentInput = "";
+                setTimeout(() => {
+                    container.classList.remove('shake');
+                    updateDots();
+                    statusText.innerText = "Enter Passcode";
+                }, 500);
+            }
+        }
+    </script>
+</body>
+</html>
