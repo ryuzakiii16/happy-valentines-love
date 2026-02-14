@@ -47,6 +47,44 @@
             margin: -40px auto 20px auto; position: relative; z-index: 10; padding: 0 20px;
         }
 
+        /* Animation for the kiss */
+@keyframes kissHeartbeat {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.5); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+}
+
+.kiss-active {
+    animation: kissHeartbeat 0.8s ease-out forwards;
+}
+
+#lyricsContainer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 20px;
+    background: linear-gradient(to bottom, rgba(255,255,255,1), transparent);
+    z-index: 2;
+}
+
+#lyricsContainer::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; width: 100%; height: 20px;
+    background: linear-gradient(to top, rgba(255,255,255,1), transparent);
+    z-index: 2;
+}
+#lyricsContent div {
+    min-height: 45px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px; 
+    font-size: 1rem;
+    /* This makes the text readable even when transparent */
+    text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.8); 
+    font-weight: 500;
+}
+
         .card {
             background: rgba(255, 255, 255, 0.95); padding: 20px; border-radius: 25px;
             box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
@@ -194,6 +232,24 @@
             <div id="noteDisplay">Click below for a surprise...</div>
             <button class="btn-secondary" onclick="generateNote()" style="margin-top:10px;">New Note</button>
         </div>
+        <div class="card">
+            <h3>Sending Love 💋</h3>
+            <p style="font-size: 0.8rem; color: #888; margin-bottom: 10px;">Missing your lips? Tap for a kiss!</p>
+            <button class="btn-action" onclick="sendKiss()">Give me a kiss! 😘</button>
+        </div>
+
+        <div class="card">
+            <h3 style="font-size: 1rem;">📜 Lyrics of Our Story</h3>
+            <div id="lyricsContainer" style="height: 120px; overflow: hidden; margin-top: 10px; position: relative; width: 100%; display: flex; align-items: center;">
+            <div id="lyricsContent" style="position: absolute; width: 100%; transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); font-family: 'Playfair Display', serif; font-style: italic; color: var(--dark-red); text-align: center; padding: 0 10px;">
+        </div>
+    </div>
+</div>
+</div>
+
+<div id="kissOverlay" style="position: fixed; inset: 0; pointer-events: none; z-index: 9999; display: flex; align-items: center; justify-content: center; font-size: 10rem; opacity: 0; transition: all 0.5s ease;">
+    💋
+</div>
     </div>
 
     <section class="memories-container">
@@ -205,11 +261,15 @@
         <div class="modal-header"><span></span><button class="close-btn" onclick="closeLetter()">×</button></div>
         <div style="padding: 30px; font-family: 'Playfair Display', serif; line-height: 1.8;">
             <h2>My Love,</h2><br>
-            <p>Happy Valentine’s, love. Sorry wala ako sa tabi mo ngayong Valentine’s because busy ako sa OJT—naghahanap pa kasi kami ng mapapasukan, pero plano talaga kitang puntahan pagpunta namin ng Alabang. Pero siyempre, surprise ulit! Hehehe. Akala mo siguro may ipapadeliver ako sa’yo, ’no? Ako talaga yung parcel. Hehehe.
+            <p><p>Happy Valentine’s, love! Sorry wala ako sa tabi mo ngayong Valentine’s dahil busy ako sa OJT—naghahanap pa kasi kami ng mapapasukan. Pero plano talaga kitang puntahan pagpunta namin ng Alabang. Siyempre, surprise ulit! Hehehe. Akala mo siguro may ipapadeliver ako sa’yo, ’no? Ako talaga yung parcel. Hehehe. </p>
 
-Pero ayun love, sorry po wala ako riyan ngayong Valentine’s pero don’t worry, mahal, babawi po ako sa’yo. I love you so much, love! Thank you kasi hindi mo ako sinukuan at binigyan mo ako ng chance para maging better boyfriend pa sa’yo. Pinapangako ko sa’yo na sasabihin ko na lahat, kaya sorry po ulit na nasaktan kita, mahal ko.
+<p>Pero ayun love, sorry talaga na wala ako riyan ngayong Valentine’s, pero don’t worry, mahal, babawi ako sa’yo. I love you so much! Thank you kasi hindi mo ako sinukuan at binigyan mo ako ng chance para maging better boyfriend sa’yo. Pinapangako ko sa’yo na magiging open na ako sa lahat, kaya sorry po ulit na nasaktan kita, mahal ko. </p>
 
-I’m happy kasi unti-unti na nating nalalampasan yung problema na ’to at nagiging masayahin ka na po ulit. Happy Valentine’s ulit, love! Mahal na mahal po kita sobra. Ikaw at ikaw lang po palagi; wala kang kakumpitensya sa akin kasi nag-iisa ka lang. Tandaan mo ’yan, mahal. Ikaw lang.❤️</p>
+<p>I’m happy kasi unti-unti na nating nalalampasan yung mga problema natin at nagiging masayahin ka na po ulit. Happy Valentine’s ulit, love! Mahal na mahal kita sobra. Ikaw at ikaw lang palagi; wala kang kakumpitensya sa akin kasi nag-iisa ka lang. Tandaan mo ’yan, mahal. Ikaw lang.</p>
+
+<p>Malapit na rin pala ang February 16, love, which means mag-two years na tayong magkakilala. Two years na akong in-love sa’yo, two years ka nang masaya sa piling ko, at two years na tayong nag-aasaran at nagkukulitan. Two years ka nang nag-e-exist sa buhay ko, at two years na rin akong nasa buhay mo. Two years na tayong matatag—na kahit anong problema ang dumating, naaayos natin nang magkasama. Two years na tayong nag-iimprove together.</p>
+
+<p>Two years pa lang tayo sa buhay ng isa’t isa, mahal, at marami pang mga taon ang darating para sa atin, kaya stay ka lang sa akin, ah? Nasa 1/4 pa lang tayo ng buhay natin kaya marami pa tayong mararanasang saya, lungkot, problema, at mga achievements. Kaya tabi ka lang sa akin at haharapin nating lahat ’yan, malungkot man o masaya. Sama ka lang palagi sa akin. I love you so much, love! Happy Valentine’s ulit at advance happy 2nd anniversary!❤️</p></p>
         </div>
     </div>
 
@@ -227,7 +287,7 @@ I’m happy kasi unti-unti na nating nalalampasan yung problema na ’to at nagi
     </div>
 
     <script>
-    const targetDate = new Date("Feb 14, 2026 16:00:00").getTime();
+    const targetDate = new Date("Feb 14, 2026 21:00:00").getTime();
     const talkDate = new Date("February 16, 2024 00:49:00").getTime();
     const officialDate = new Date("October 25, 2025 14:34:00").getTime();
     
@@ -511,6 +571,137 @@ I’m happy kasi unti-unti na nating nalalampasan yung problema na ’to at nagi
     function openLetter() { document.getElementById('letterPage').style.display = 'flex'; }
     function closeLetter() { document.getElementById('letterPage').style.display = 'none'; }
     function closeModal() { document.getElementById('hihiPage').style.display = 'none'; document.body.style.overflow = 'auto'; }
+
+    // 1. Digital Kiss Function
+function sendKiss() {
+    const overlay = document.getElementById('kissOverlay');
+    overlay.classList.remove('kiss-active');
+    void overlay.offsetWidth; // Trigger reflow to restart animation
+    overlay.classList.add('kiss-active');
+    
+    // Create multiple small hearts too
+    for(let i=0; i<10; i++) {
+        setTimeout(createSingleHeart, i * 50);
+    }
+}
+
+const lyrics = [
+    "Well, you are the only exception",
+    "Think I like you best when you're just with me, And no one else",
+    "Sasamahan nga kita, Sa dulo ng ligaya",
+    "'Til the day my life is through, this I promise you",
+    "Without you in my life, baby, I just wouldn't be living at all",
+    "There's no one quite like you, You're one of one, one in a million, woah",
+    "When I look into your eyes, I know that it's true, God must have spent, A little more time on you",
+    "But you are not alone, I am here with you, Though we're far apart, You're always in my heart",
+    "And if it's right, I don't care how long it takes, As long as I'm with you, I've got a smile on my face",
+    "If life is a movie, know you're the best part",
+    "And I see forever in your eyes, I feel okay when I see you smile",
+    "My beatin' heart belongs to you",
+    "You are the moonlight of my life, Every night, Givin' all my love to you",
+    "I wanna be yours, I wanna be yours",
+    "It's so sweet, knowing that you love me",
+    "My heart belongs to you",
+    "I do cherish you, For the rest of my life",
+    "'Di ka mahirap mahalin, hmm, Ikaw ang pangarap na ibigin",
+    "Let me put you in this flight, Make love in the sky or in another planet",
+    "At kung ipipinta ko ang pag-ibig sa 'yo, Ito ay kulay na hindi pa nakita ng mata mo",
+    "Baby, you're all that I want, When you're lyin' here in my arms",
+    "Ikaw lamang ang aking minamahal, Ikaw lamang ang tangi kong inaasam",
+    "My dreams came true, when I found you. I found you, my miracle",
+    "I can take all the madness the world has to give, But I won't last a day without you",
+    "I'll be your cryin' shoulder, I'll be love's suicide",
+    "I'll be the greatest fan of your life",
+    "I'd rather have bad times with you, than good times with someone else",
+    "'Cause you bring out the best in me, like no one else can do. That's why I'm by your side and that's why I love you",
+    "And you decorated my life",
+    "I'd rather be beside you in a storm, than safe and warm by myself",
+    "Girl you're every woman in the world to me. You're everything I need, you're everything to me",
+    "I wanna lay like this forever. Until the sky falls down on me",
+    "I don't care who you are. Where you're from, what you did, As long as you love me",
+    "I'd rather have hard times together, than to have it easy apart",
+    "You're so special, girl, to me. And you'll always be, eternally",
+    "You can call me selfish. But all I want is your love",
+    "Just the sound of your voice makes my heart melt",
+    "I'm all about you, I'm all about us. No, baby, you never have to question my love",
+    "And every night, there's a new crowd. But it's always you I'm singin' about",
+    "I'd rather die than live without you",
+    "I'll never break your heart",
+    "My life is yours alone",
+    "With you is a better me"
+];
+
+let currentLyricIndex = 0;
+
+function scrollLyrics() {
+    const container = document.getElementById('lyricsContainer');
+    const content = document.getElementById('lyricsContent');
+    
+    // 1. Generate the HTML for all lyrics
+    content.innerHTML = lyrics.map(line => `<div class="lyric-item">${line}</div>`).join('');
+    
+    const lyricElements = document.querySelectorAll('.lyric-item');
+
+    function updateLyricPosition() {
+        const targetLyric = lyricElements[currentLyricIndex];
+        
+        // 2. Calculate offset to center the specific lyric in the container
+        // Container center minus the lyric's top position and half its height
+        const containerHeight = container.offsetHeight;
+        const lyricTop = targetLyric.offsetTop;
+        const lyricHeight = targetLyric.offsetHeight;
+        
+        const offset = (containerHeight / 2) - (lyricTop + (lyricHeight / 2));
+        
+        content.style.transform = `translateY(${offset}px)`;
+        
+        // 3. Highlight the active lyric, fade the others
+        lyricElements.forEach((el, idx) => {
+            el.style.opacity = (idx === currentLyricIndex) ? "1" : "0.2";
+            el.style.transform = (idx === currentLyricIndex) ? "scale(1.05)" : "scale(1)";
+            el.style.transition = "all 0.6s ease";
+        });
+
+        currentLyricIndex = (currentLyricIndex + 1) % lyrics.length;
+    }
+
+    // Initial call
+    function updateLyricPosition() {
+    const targetLyric = lyricElements[currentLyricIndex];
+    
+    const containerHeight = container.offsetHeight;
+    const lyricTop = targetLyric.offsetTop;
+    const lyricHeight = targetLyric.offsetHeight;
+    
+    const offset = (containerHeight / 2) - (lyricTop + (lyricHeight / 2));
+    
+    content.style.transform = `translateY(${offset}px)`;
+    
+    lyricElements.forEach((el, idx) => {
+        if (idx === currentLyricIndex) {
+            // Active Lyric: Bold and fully solid
+            el.style.opacity = "1";
+            el.style.color = "var(--dark-red)";
+            el.style.transform = "scale(1)"; // Kept at 1 to prevent text-jittering while reading
+        } else {
+            // Inactive Lyrics: Higher opacity (0.5) so they are still readable if she looks ahead
+            el.style.opacity = "1.0"; 
+            el.style.color = "var(--primary-pink)";
+            el.style.transform = "scale(0.95)";
+        }
+        // Smooth but quick transition for the "move"
+        
+    });
+
+    currentLyricIndex = (currentLyricIndex + 1) % lyrics.length;
+}
+
+// Increased to 7000ms (7 seconds) so there is plenty of time to read long lines
+setInterval(updateLyricPosition, 3000);
+}
+
+// Ensure this runs when the page is ready
+window.addEventListener('DOMContentLoaded', scrollLyrics);
 </script>
 </body>
 </html>
